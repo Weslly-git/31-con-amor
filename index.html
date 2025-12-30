@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Maylin 🩵</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body, html{
+    margin:0;
+    padding:0;
+    width:100%;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    background:#0b0f1a;
+    color:white;
+}
+
+/* FONDO GLOBAL */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: url('Img/WhatsApp Image 2025-12-29 at 6.41.42 PM (1).jpeg') no-repeat center center/cover;
+    z-index:-2;
+}
+
+/* OVERLAY GLOBAL */
+body::after{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+    z-index:-1;
+}
+
+/* HERO */
+#hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* SLIDER (fotos opcionales en hero) */
+#slider{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+}
+
+#slider img{
+    width:auto;
+    height:80vh;
+    max-width:90vw;
+    object-fit:cover;
+    object-position:center;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    opacity:0;
+    transition: opacity 1.5s ease-in-out;
+    border-radius:15px;
+    box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+
+/* TEXTO SOBRE FOTO */
+.slideText{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:2.2em;
+    text-align:center;
+    color:white;
+    text-shadow:2px 2px 15px rgba(0,0,0,0.7);
+    z-index:2;
+    max-width:90%;
+}
+
+#type{
+    position:absolute;
+    bottom:20%;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Playfair Display',serif;
+    font-size:1.8em;
+    text-align:center;
+    text-shadow:2px 2px 15px rgba(0,0,0,0.7);
+    z-index:2;
+}
+
+.subtitle{
+    position:absolute;
+    bottom:10%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:1.2em;
+    opacity:0.8;
+    z-index:2;
+}
+
+.btn{
+    position:absolute;
+    bottom:5%;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 30px;
+    border-radius:40px;
+    background:linear-gradient(45deg,#ff5ea0,#ff8ec7);
+    color:white;
+    border:none;
+    font-size:1em;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,94,160,.6);
+    z-index:2;
+}
+
+/* SECCIONES */
+section{
+    width:100%;
+    padding:50px 20px;
+}
+
+.card{
+    background:rgba(0,0,0,0.5); /* transparente para que se vea fondo */
+    backdrop-filter:blur(8px);
+    padding:30px;
+    border-radius:20px;
+    max-width:800px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+    margin:50px auto;
+}
+
+/* CORAZONES */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    color:#ff6fae;
+    animation:floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* BOTÓN DE MÚSICA */
+#audioBtn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:12px 20px;
+    background:linear-gradient(45deg,#ff5ea0,#ff8ec7);
+    color:white;
+    border:none;
+    border-radius:40px;
+    font-size:1em;
+    cursor:pointer;
+    z-index:5;
+    box-shadow:0 0 25px rgba(255,94,160,.6);
+}
+</style>
+</head>
+<body>
+
+<!-- MÚSICA -->
+<button id="audioBtn">▶️ Reproducir Música</button>
+<audio id="audio" src="Music/10 Eres Arte Lyric Video.mp3" loop></audio>
+
+<!-- HERO -->
+<section id="hero">
+    <div id="slider">
+        <img src="Img/WhatsApp Image 2025-12-29 at 6.41.42 PM (1).jpeg" style="opacity:1">
+        <img src="Img/WhatsApp Image 2025-12-29 at 6.41.42 PM (2).jpeg">
+        <img src="Img/WhatsApp Image 2025-12-29 at 6.41.42 PM (3).jpeg">
+        <img src="Img/WhatsApp Image 2025-12-29 at 6.41.42 PM.jpeg">
+        <img src="Img/WhatsApp Image 2025-12-30 at 2.22.18 PM.jpeg">
+    </div>
+    <div class="slideText" id="slideText">de como te amo tanto</div>
+    <div id="type"></div>
+    <div class="subtitle">te lo hice de corazón amoeshito 💗</div>
+    <button class="btn" onclick="goToStory()">Entrar</button>
+</section>
+
+<!-- TODAS LAS SECCIONES DE TEXTO CON FONDO -->
+<section id="story">
+    <div class="card">
+        <h2>Nuestra historia</h2>
+        <p>desde que te conocí amor me gustaba hablar Tanti contigo amor, al pasar del tiempo fui agarrándote amor y ahora no puedo parar de pensar en vos amor 😭💗  
+        quiero hacerte esa mujer más bella, y quiero que continúe nuestra historia amor 😭💗 voy a estar contigo siempre</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>te amo amor 😭💗</h2>
+        <p>siempre te amo amor 😭💗 siempre intento hacerte demostrar que sos la niña que me gusta tanto 😭💗 te amo un chorro 😭💗 muchísimo amoeshito</p>
+        <p>amoeshito gracia por darme un año de felicidad me as sacado muchas sonrisas 😭💗 me encanta ver como estás de guapa amor 😭💗 siempre estemso junto ok</p>
+        <p style="font-size:1.5em; margin-top:20px;">sos la niña más hermosa 😭💗</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Nuestro amor bello</h2>
+        <p>te amo amor, nuestro amor fue lo más bello que me pudo haber pasado en la vida, doy gracias a Dios por toparme contigo, sos tan bella y hermosa, que niña tan linda tienes, muchas cosas hermosas amor y siempre voy a decirte a detalle que estas cosas que tenes son muy hermosas, esas cualidades, ese modo de pensar, como te amo tanto, ay Dios sos tan bella, te amo mucho muchísimo, espero que te guste todo lo que te hago amor porque no voy a parar de repetirte lo mucho que te amo, sos hermosa, sos una niña bien linda, amo todo de vos, me gustas tanto.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Nuestro amor</h2>
+        <p>nuestro amor fue lo más bello amor, puedo amarte tanto y me pone feliz porque no paro de amarte, de ponerme feliz, de estar repitiendo lo tanto que te amo, que niña tan tierna y bella, ayyyy que sos tan perfecta como te amoooooo, te adoro muchísimo, no te imaginas lo mucho que me gustas, ay Dios sos lo mejor del mundo amor, como me gustas tanto te amo.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Hermosa y belleza solo se puede encontrar cuando te topan</h2>
+        <p>sos la niña más bella del mundo, una niña que sos hermosísima, amor no te imaginas pero de verdad cuando miro una foto tuya ay Dios es lo más bello que puedo tener, sos bella y linda, lo más hermoso que pude conocer y que pude haber visto, ahora solo quiero abrazarte lo más fuerte y que jamás me dejes, sos hermosa, es algo obvio pero me gusta recordarte que sos alguien hermosa, que no necesitas la nariz de otra persona o los ojos de otra persona, ya sos hermosa como sos, nadie te va a igualar esa belleza, te lo prometo.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Gustos de amor</h2>
+        <p>Fue un gusto que me di a verte conocido amor, fue lo más hermoso, me di un gusto poder estar contigo, me di tanto gusto y me estoy dando porque estando contigo soy bien consentido, ayyyy sos bella amor, alguien hermosa y muy linda, ay Dios cómo me gustas amor, sos tan lindísima, adoro todo lo que me decís, sé que mis regalos no son las cosas que te puedan gustar pero que desearía amor darte un buen regalo mi niña, darte todo el amor que te tengo, ay Dios no sabes lo tanto que te amo, sos bella y hermosa, ay Dios amor yo te adoro mucho.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Amo tanto a mi niña</h2>
+        <p>Amo tanto a esa cachetona bella y preciosa, cómo adoro a esa niña bella, te amooooooooo muchísisimo, siempre vas a ser mi princesa, mi niña hermosa, mi mujer, mi todo de verdad, te amo tanto, te adoro, me gustas muchísimo, no encuentro cómo decirte o cómo decir lo feliz que me haces sentir amor, cuídate mucho amor de verdad quiero que estés bien mi niña, yo te amo tanto corazón muchísisimo, te mando beso demasiado.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Feliz 31 de diciembre</h2>
+        <p>Te amo mi niña, que tengas un hermoso año de felicidad, cómo me gustas amor, que te cuide mucho amor, que estés bien mi niña, te amo tanto, ay Dios, que tengamos otro año de felicidad, amor de mucho amor y más amor y siempre juntos ok, que tenga una hermosa noche y día amor, te mando beso, espero que te guste todo lo que te hice amor, porque soy un lokito, ahorita como se me quiere salir las lágrimas de felicidad amor por este año que me diste amor, muchísimo, me diste confianza, me diste valor, me diste todo amor, y como amo eso de vos, te amo tanto, y espero que tengamos una linda noche amor, te amooooooooooo mucho muchísimo.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Quiero llegar a viejito</h2>
+        <p>
+        quiero pasar toda mi vida amor a tu lado viendo esa linda carita, quiero verte como vas a llegar a viejita, 
+        quiero ir a todos los lados a tu lado agarrado de la mano, aayyyyy soy muy cursi pero es que me encantas, 
+        sos la niña que más me gusta y que me encanta, ay Dios no sabes lo bella que has sido conmigo, 
+        sos mi mayor amor en el mundo, mi mayor felicidad, no sabes cómo amo tanto todo de vos, 
+        vos vieras lo linda que eres amor, sos un amor, sos bellísima, me llenas de alegría, 
+        siempre seamos los dos porfa mi niña bella, quiero estar contigo amor, 
+        quiero pasar el resto de mi vida contigo, sos muy bella amor, 
+        no sabes lo hermoso que es tenerte, te amooooooo.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Pasaré toda mi vida contigo</h2>
+        <p>
+        acostúmbrate porque vamos a pasar siempre el 31 de diciembre juntos amor, 
+        siempre voy a estar contigo amorshito, sos mi niña hermosa, aayyyy como te amo, 
+        una mujer realmente hermosa, como me gustas de verdad te amo mucho amor, 
+        sos mi niña bellísima, adoro tanto ver esa carita amor, 
+        desde que vi tu carita es la única que quiero ver el resto de mi vida amor, 
+        como me gustas corazón, sos hermosa y alguien increíble, 
+        si nadie te dice que te ama yo te lo digo amor, que te amoooooooo, 
+        que sos lo más bello de mi mundo y que sos la niña que más amo en mi vida, 
+        yo adoro verte, siempre estaré para ti amor para darte el abrazo más grande del mundo 
+        y darte un gran besote, como me gustas amor, me encanta todo de ti amor, 
+        me dejas fascinado de lo bellísima que sos.
+        </p>
+    </div>
+</section>
+
+
+<script>
+// SLIDER
+let slides=document.querySelectorAll("#slider img");
+let slideText=document.getElementById("slideText");
+let textos=["de como te amo tanto","sos la niña más hermosa","mi amor eterno","mi vida contigo","mi reina hermosa"];
+let current=0;
+setInterval(()=>{
+ slides.forEach((s,i)=> s.style.opacity = (i===current?1:0));
+ slideText.innerText=textos[current];
+ current=(current+1)%slides.length;
+},4000);
+
+// MÁQUINA DE ESCRIBIR
+let text="amorshito bello,  te amo más que nadie, solo lo más bello del mundo 😭💗 sos una gran mujer amor alguien espectacular 😭💗 alguien increíble alguien super bellísima, ay dios como te amo, le pido siempre a Diosito que cuide a esa niña que amo tanto";
+let i=0;
+let typeSpeed=80;
+function typeWriter(){
+ if(i<text.length){
+   document.getElementById("type").innerHTML += text.charAt(i);
+   i++;
+   setTimeout(typeWriter,typeSpeed);
+ }
+}
+typeWriter();
+
+// BOTÓN MÚSICA
+let audio=document.getElementById("audio");
+let audioBtn=document.getElementById("audioBtn");
+audioBtn.addEventListener("click",()=>{
+ if(audio.paused){audio.play(); audioBtn.innerText="⏸ Pausar Música";}
+ else{audio.pause(); audioBtn.innerText="▶️ Reproducir Música";}
+});
+
+// SCROLL SUAVE
+function goToStory(){
+ document.getElementById("story").scrollIntoView({behavior:'smooth'});
+}
+
+// CORAZONES
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="🩵";
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(20+Math.random()*30)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},500);
+</script>
+
+</body>
+</html>
+
+
+
